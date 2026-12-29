@@ -28,12 +28,11 @@ export default function RootLayout({
                     </ActivityBar>
                     <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
                         <PageTabs />
-                        <div className="flex flex-1 overflow-hidden">
-                            <LineNumbers />
-                            <main className="flex-1 overflow-y-auto px-5 sm:px-[15vw] py-5">
-                                {children}
-                            </main>
-                        </div>
+
+                        <LineNumbers>
+                            {children}
+                        </LineNumbers>
+                        {/*<main className="flex-1 overflow-y-auto px-5 sm:px-[15vw] py-5">*/}
                     </div>
                 </div>
 

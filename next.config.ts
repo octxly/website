@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx"
+import remarkGfm from "remark-gfm";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+    pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
     images: {
         remotePatterns: [
             {protocol: 'https', hostname: 'picsum.photos'}
@@ -12,4 +14,12 @@ const nextConfig: NextConfig = {
     trailingSlash: false
 };
 
-export default nextConfig;
+const withMdx = createMDX({
+    options: {
+        remarkPlugins: [
+            "remark-gfm"
+        ]
+    }
+})
+
+export default withMdx(nextConfig);

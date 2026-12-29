@@ -1,0 +1,24 @@
+import ProjectCard from "@/app/_components/ProjectCard";
+import {featuredIndexes} from "@/app/_projects/indexes";
+import Image from "next/image";
+
+# Hello, I'm Julian Rees
+## Welcome to my site
+
+<section className="flex">
+    <div>
+        This is where I document stuff
+
+        <button>Take a look around</button>
+
+    </div>
+    <Image src="me.jpg"  alt="Image of me" width={300} height={300}/>
+</section>
+<section>
+    ## Here's some featured stuff
+    {
+        featuredIndexes.map((project, index) => {
+            return <ProjectCard project={project} key={index} />
+        })
+    }
+</section>
