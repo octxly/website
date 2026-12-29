@@ -1,70 +1,52 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react";
+import React, {useLayoutEffect, useRef, useState} from "react";
 import { usePathname } from "next/navigation";
 
-export default function LineNumbers() {
+export default function LineNumbers({children}: {children: React.ReactNode}) {
     const [lineCount, setLineCount] = useState(0);
+    const [containerHeight, setContainerHeight] = useState(0);
     const pathname = usePathname();
     const containerRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const updateLineCount = () => {
-            const mainElement = document.querySelector('main');
-            if (mainElement) {
-                const scrollHeight = mainElement.scrollHeight;
-                const style = window.getComputedStyle(mainElement);
-                const lineHeight = parseFloat(style.lineHeight);
+    useLayoutEffect(() => {
+        const calc = () => {
+            if (contentRef.current && containerRef.current) {
+                const scrollHeight = contentRef.current.scrollHeight;
+                const lineHeight = window.getComputedStyle(containerRef.current).lineHeight;
+                const lines = Math.floor(scrollHeight / parseFloat(lineHeight));
 
-                if (!isNaN(lineHeight) && lineHeight > 0) {
-                    const totalLines = Math.ceil(scrollHeight / lineHeight);
-                    setLineCount(totalLines);
-                } else {
-                    const fontSize = parseFloat(style.fontSize);
-                    const estimatedLineHeight = fontSize * 1.5;
-                    const lines = Math.ceil(scrollHeight / estimatedLineHeight);
-                    setLineCount(lines);
-                }
+                setLineCount(lines);
+                setContainerHeight(scrollHeight);
             }
-        };
-
-        // Update on mount and when pathname changes
-        updateLineCount();
-
-        // Use ResizeObserver to update when content changes size
-        const mainElement = document.querySelector('main');
-        if (mainElement) {
-            const resizeObserver = new ResizeObserver(() => {
-                updateLineCount();
-            });
-            resizeObserver.observe(mainElement);
-            return () => resizeObserver.disconnect();
         }
-    }, [pathname]);
 
-    useEffect(() => {
-        const mainElement = document.querySelector('main');
-        if (!mainElement) return;
+        if (contentRef.current) {
+            const ro = new ResizeObserver(calc);
+            ro.observe(contentRef.current);
+            return () => ro.disconnect();
+        }
 
-        const updateLineNumbersScroll = () => {
-            if (containerRef.current && mainElement) {
-                containerRef.current.scrollTop = mainElement.scrollTop;
-            }
-        };
-
-        mainElement.addEventListener('scroll', updateLineNumbersScroll);
-        return () => mainElement.removeEventListener('scroll', updateLineNumbersScroll);
-    }, []);
+        calc();
+    }, [pathname])
 
     return (
-        <div 
-            ref={containerRef}
-            className="flex flex-col text-right select-none text-content-main/30 bg-base-300 w-10 text-sm overflow-hidden"
-            style={{ lineHeight: '1.5rem' }}
-        >
-            {Array.from({ length: Math.max(lineCount, 1) }).map((_, i) => {
-                return <div key={i} className={`pr-2`}>{i + 1}</div>
-            })}
+        <div className="flex flex-1 items-stretch overflow-y-auto">
+            <div
+                ref={containerRef}
+                className="flex flex-col text-right select-none text-content-main/30 bg-base-300 w-6 text-sm"
+                style={{ lineHeight: '1.5rem', height: `${containerHeight}px` }}
+            >
+                {Array.from({ length: Math.max(lineCount, 1) }).map((_, i) => {
+                    return <div key={i} className={`pr-2`}>{i + 1}</div>
+                })}
+            </div>
+            <div className="flex-1 grid">
+                <main ref={contentRef} className="grid">
+                    {children}
+                </main>
+            </div>
         </div>
     );
 }

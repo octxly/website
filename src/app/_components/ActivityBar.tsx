@@ -6,6 +6,7 @@ import {BsGithub, BsLinkedin} from "react-icons/bs";
 import {FaFolder} from "react-icons/fa";
 import cntl from "cntl";
 import {useRouter} from "next/navigation";
+import Link from "next/link";
 
 export default function ActivityBar({children}: {children: any}) {
     const [browserOpen, setBrowserOpen] = useState(true)
@@ -24,8 +25,8 @@ export default function ActivityBar({children}: {children: any}) {
             </div>
 
             <div className="flex flex-col">
-                <button className={`${containerStyles}`} onClick={()=> router.push("https://github.com/")}><BsGithub className={iconStyles}/></button>
-                <button className={`${containerStyles}`} onClick={() => router.push("https://www.linkedin.com/in/julian-rees-6120462ba")}><BsLinkedin className={iconStyles}/></button>
+                <Link className={`${containerStyles}`} href="https://github.com/"><BsGithub className={iconStyles}/></Link>
+                <Link className={`${containerStyles}`} href="https://www.linkedin.com/in/julian-rees-6120462ba"><BsLinkedin className={iconStyles}/></Link>
             </div>
         </nav>
 
