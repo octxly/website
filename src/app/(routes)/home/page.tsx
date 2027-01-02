@@ -14,6 +14,9 @@ export default function Home() {
             <WindowDisplay title="hello.md" pad>
                 <Content />
             </WindowDisplay>
+            <WindowDisplay title="featured.ls" pad>
+                <h2>Here's Some Featured Stuff</h2>
+            </WindowDisplay>
             {
                 featuredIndexes.map((project, index) => {
                     return <ProjectCard project={project} key={index} />

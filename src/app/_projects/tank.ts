@@ -31,7 +31,7 @@ const tank: Project = {
         {
             type: StackComponentType.ImageRow,
             title: "Project Origins",
-            imageSrc: "/projects/tank/leopard1.jpg",
+            imageSrc: "/projects/tank/prototype.jpg",
             imageAlt: "A Leopard 1 tank driving around.",
             text: "Ever since my parents bought me a 3D printer years ago, I've always wanted to build some kind of vehicle. I was eating dinner one evening in May when an idea popped into my head - I would build a tank. Since I was interested in Cold War miliary history at the time, I quickly decided to model mine off of the German Leopard 1 Main Battle Tank.",
             reverse: false
@@ -43,6 +43,11 @@ const tank: Project = {
             imageSrc: "/projects/tank/initial.png",
             imageAlt: "Image of Onshape design.",
             text: "All of the project "
+        },
+        {
+            type: StackComponentType.TextRow,
+            title:"Testrow",
+            text: "Testtext"
         }
     ]
 }

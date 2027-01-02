@@ -1,0 +1,49 @@
+@reference "../globals.css";
+
+.content {
+    @apply text-content-main text-base leading-6;
+}
+
+.content :global(h1) {
+    @apply text-content-major text-4xl font-extrabold leading-9;
+}
+
+.content :global(h2) {
+    @apply text-content-accent text-2xl font-bold leading-7 my-4;
+}
+
+.content :global(h3) {
+    @apply text-content-minor text-xl font-bold leading-6 my-3;
+}
+
+.content :global(p) {
+    @apply text-content-main mt-3 mb-3;
+}
+
+.content :global(a) {
+    @apply text-white underline font-medium;
+}
+
+.content :global(strong) {
+    @apply font-semibold;
+}
+
+.content :global(h1 strong) {
+    @apply font-black;
+}
+
+.content :global(h2 strong) {
+    @apply font-extrabold;
+}
+
+.content :global(h3 strong) {
+    @apply font-extrabold;
+}
+
+.content > :first-child {
+    @apply mt-0;
+}
+
+.content > :last-child {
+    @apply mb-0;
+}

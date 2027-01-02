@@ -2,7 +2,8 @@ import {indexes} from "@/app/_projects/indexes";
 import {notFound} from "next/navigation";
 import Image from "next/image";
 import {StackComponent, StackComponentType} from "@/app/_projects/project";
-import TableContents from "@/app/_components/TableContents";
+// import TableContents from "@/app/_components/TableContents";
+import {WindowDisplay} from "@/app/_components/WindowDisplay";
 
 export default async function Page({params}: { params: Promise<{ project: string }>
 }) {
@@ -17,77 +18,83 @@ export default async function Page({params}: { params: Promise<{ project: string
 
     return (
         <>
-            <section className="h-100 relative -mx-5 sm:-mx-[20vw] -mt-5">
+            <section className="h-100 relative">
                 <Image className="object-cover object-center" src={pageProject.featureImgSrc} alt="Hello" fill={true}/>
                 <div className="absolute inset-0 flex flex-col items-center justify-end bg-linear-to-b from-base-100/0 to-base-100">
-                    <header className="bg-base-300 p-5 rounded-2xl mb-10 text-center">
-                        <h1 className="text-3xl text-content-major">{pageProject.title}</h1>
-                        <h2 className="text-content-minor">{pageProject.description}</h2>
-                        <h3 className="text-content-main">{pageProject.timePeriod}</h3>
-                        <h3 className="text-content-accent text-center">
+                    <WindowDisplay title="title.md" pad className="bg-base-300 rounded-2xl text-center">
+                        <h1>{pageProject.title}</h1>
+                        <h2>{pageProject.description}</h2>
+                        <p>{pageProject.timePeriod}</p>
+                        <p>
                             {pageProject.techUsed.join(" | ")}
-                        </h3>
-                    </header>
+                        </p>
+                    </WindowDisplay>
                 </div>
             </section>
-            <div className="flex flex-1">
-                <section className="relative flex flex-col flex-1 text-content-main bg-base-300 rounded-2xl px-5 pb-5">
-                    <TableContents contents={
-                        pageProject.body.map((value, index) => {
-                            if ("title" in value && value.title != undefined) return {title: value.title, id: index.toString()};
-                            return null
-                        })
-                    } />
+            <div className="grid justify-center my-5">
+                <section className="grid grid-cols-1 md:grid-cols-2 justify-items-center max-w-250 content-center gap-5 items-center">
+                    {/*<section className="flex flex-col text-content-main bg-base-300 rounded-2xl px-5 pb-5 w-200">*/}
+                    {/*<TableContents contents={*/}
+                    {/*    pageProject.body.map((value, index) => {*/}
+                    {/*        if ("title" in value && value.title != undefined) return {title: value.title, id: index.toString()};*/}
+                    {/*        return null*/}
+                    {/*    })*/}
+                    {/*} />*/}
 
                     {pageProject.body.map((element, index) => {
-                        return <div key={index} id={index.toString()} className="mt-2.5">
-                            { renderStackContent(element) }
-                        </div>
+                        return renderStackContent(element, index)
                     })}
+                    {/*</section>*/}
                 </section>
             </div>
         </>
     )
 }
 
-function renderStackContent(element: StackComponent) {
+function renderStackContent(element: StackComponent, index: number) {
     switch (element.type) {
         case StackComponentType.Header:
-            return <article className="flex flex-col items-center">
-                <h4 className="text-content-accent text-2xl">{element.title}</h4>
-                <h5>{element.subtitle}</h5>
-            </article>
+            return <WindowDisplay title={`header${index}.md`} className="col-span-full" pad>
+                <h2>{element.title}</h2>
+                {element.subtitle && <h3>{element.subtitle}</h3>}
+            </WindowDisplay>
         case StackComponentType.Break:
-            return <hr className="border-2 border-content-main"/>
+            return <hr className="border-2 border-base-300 rounded-2xl w-full col-span-full"/>
         case StackComponentType.ImageRow:
-            return <article className={`flex flex-col sm:flex-row ${element.reverse ? "sm:flex-row-reverse" : ""} gap-5`}>
-                <div className="flex-1">
-                    <h4 className="text-content-accent text-2xl">{element.title}</h4>
-                    <p className="text-sm">{element.text}</p>
-                </div>
-                <div className="flex-1 relative min-h-50">
-                    <Image className="object-cover rounded-2xl" src={element.imageSrc} alt={element.imageAlt} fill/>
-                </div>
-            </article>
+            return <>
+                    <WindowDisplay title={`caption${index}.md`} pad>
+                        {element.title && <h3>{element.title}</h3>}
+                        <p>{element.text}</p>
+                    </WindowDisplay>
+                    <WindowDisplay title={element.imageSrc.split("/").at(-1) ?? "image.jpg"} className="w-full">
+                        <Image className="w-full" src={element.imageSrc} alt={element.imageAlt} width={1000} height={1000}/>
+                    </WindowDisplay>
+            </>
         case StackComponentType.TextRow:
-            return <article className={`gap-5`}>
-                    <h4 className="text-content-accent text-2xl">{element.title}</h4>
-                    <p className="text-sm">{element.text}</p>
-            </article>
+            return <WindowDisplay title={`paragraph${index}.md`} className="col-span-full" pad>
+                {element.title && <h3>{element.title}</h3>}
+                <p>{element.text}</p>
+            </WindowDisplay>
         case StackComponentType.FullImage:
-            return <article className="flex flex-col">
-                <h4 className="text-center text-2xl text-content-accent">{element.title}</h4>
-                <div className="relative min-h-100">
-                    <Image className="object-cover object-center rounded-2xl" src={element.imageSrc} alt={element.imageAlt} fill/>
-                </div>
-                <p>{element.subtitle}</p>
-            </article>
+            return <>
+                <WindowDisplay title={element.imageSrc.split("/").at(-1) ?? "image.jpg"} className="col-span-full w-full">
+                    <Image className="object-cover object-center rounded-2xl" src={element.imageSrc} alt={element.imageAlt} width={100000} height={10000}/>
+                </WindowDisplay>
+                <WindowDisplay title="caption.md" className="col-span-full max-w-200" pad>
+                    {element.title && <h3>{element.title}</h3>}
+                    {element.subtitle && <p>{element.subtitle}</p>}
+                </WindowDisplay>
+            </>
         case StackComponentType.Video:
-            return <article>
-                <h4 className="text-center text-2xl text-content-accent">{element.title}</h4>
-                <video className="rounded-2xl" src={element.videoSrc} controls/>
-                <p>{element.subtitle}</p>
-            </article>
+            return <>
+                <WindowDisplay title={element.videoSrc.split("/").at(-1) ?? "image.jpg"}className="col-span-full w-full">
+                    <video src={element.videoSrc} controls/>
+                </WindowDisplay>
+                <WindowDisplay title={`caption${index}.md`} className="col-span-full max-w-200" pad>
+                    {element.title && <h3>{element.title}</h3>}
+                    {element.subtitle && <p>{element.subtitle}</p>}
+                </WindowDisplay>
+            </>
     }
 }
 

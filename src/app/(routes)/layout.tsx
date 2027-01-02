@@ -6,6 +6,7 @@ import SidebarBrowser from "@/app/_components/SidebarBrowser";
 import PageTabs from "@/app/_components/PageTabs";
 import ActivityBar from "@/app/_components/ActivityBar";
 import LineNumbers from "@/app/_components/LineNumbers";
+import { PathnameHistory } from "../_components/PathnameHistory";
 
 export const metadata: Metadata = {
     title: "Julian Rees",
@@ -30,7 +31,7 @@ export default function RootLayout({
                         <PageTabs />
 
                         <LineNumbers>
-                            {children}
+                            <PathnameHistory>{children}</PathnameHistory>
                         </LineNumbers>
                         {/*<main className="flex-1 overflow-y-auto px-5 sm:px-[15vw] py-5">*/}
                     </div>

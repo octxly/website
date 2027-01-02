@@ -2,6 +2,7 @@
 
 import {motion, useDragControls} from "framer-motion";
 import React, {useState} from "react";
+import styles from "./WindowDisplay.module.css";
 
 
 export function WindowDisplay({title, className, pad = false, children}: {title: string, className?: string, pad?: boolean, children: React.ReactNode}) {
@@ -14,7 +15,7 @@ export function WindowDisplay({title, className, pad = false, children}: {title:
             <h1 className="text-sm">// {title}</h1>
             <button className={"hover:bg-base-200 px-2 transition-transform duration-75 -rotate-90 " + (open ? "" : "-scale-x-100")} onClick={() => setOpen(!open)}>&gt;</button>
         </div>
-        <div className={"prose max-w-none w-full prose-invert prose-h1:text-content-major prose-h2:text-content-accent prose-p:text-content-main bg-base-200 transition-transform duration-75 rounded-b-2xl overflow-hidden origin-top-left " + (open ? "" : "scale-y-0 ") + (pad ? "p-5" : "")}>
+        <div className={`${styles.content} bg-base-200 transition-transform duration-75 rounded-b-2xl overflow-hidden origin-top-left ${open ? "" : "scale-y-0"} ${pad ? "p-5" : ""}`}>
             {children}
         </div>
     </motion.div>

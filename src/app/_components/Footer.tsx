@@ -16,7 +16,7 @@ export default function Footer() {
                     })
                 }
             </div>
-            <p>Updated January 2026</p>
+            <p>Updated January 2027</p>
         </footer>
     );
 }

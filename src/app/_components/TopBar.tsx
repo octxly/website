@@ -21,7 +21,7 @@ export default function TopBar(){
         <nav className="w-full h-12 flex bg-base-300 p-2.5 z-50 justify-between items-center">
             <div className="flex">
                 <Image src="/favicon.ico" alt="Icon" width={25} height={0}/>
-                <h1 className="ml-5 text-content-main"><b>Julian Rees's Website</b></h1>
+                <h1 className="ml-5 text-content-main"><b>Julian Rees</b></h1>
             </div>
             <div className="flex text-content-main gap-2.5 font-bold">
                 <button className={btnStyles} onClick={() => router.push("/")}>-</button>

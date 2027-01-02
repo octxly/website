@@ -30,7 +30,7 @@ export default function ActivityBar({children}: {children: any}) {
             </div>
         </nav>
 
-        <div className={`flex-1 ${browserOpen ? "visible" : "hidden"} absolute md:static h-full z-20 top-0 left-10`}>
+        <div className={`flex-1 ${browserOpen ? "visible" : "hidden"} absolute lg:static h-full z-20 top-0 left-10`}>
             {children}
         </div>
     </div>
